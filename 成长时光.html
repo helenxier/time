@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成长时光 · 从一岁到十二岁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e8a87c;
+            --secondary: #85dcb8;
+            --accent: #cf6a87;
+            --bg-warm: #fdf6f0;
+            --bg-cream: #fffaf5;
+            --text-main: #4a4a4a;
+            --text-light: #8a8a8a;
+            --shadow: rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-warm);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .hero {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 50%, #fd79a8 100%);
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .age-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+            z-index: 2;
+            padding: 0 1rem;
+        }
+
+        .age-btn {
+            background: rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        .age-btn:hover, .age-btn.active {
+            background: white;
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1rem;
+        }
+
+        /* 时间轴 */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary), var(--accent));
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .age-section {
+            margin-bottom: 5rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .age-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            z-index: 10;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .age-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .age-section:nth-child(even) .age-content {
+            direction: rtl;
+        }
+
+        .age-section:nth-child(even) .age-content > * {
+            direction: ltr;
+        }
+
+        /* 日记卡片 */
+        .diary-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .diary-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .diary-date::before {
+            content: '📅';
+        }
+
+        .diary-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .diary-text {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .diary-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--bg-warm);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(232, 168, 124, 0.3);
+        }
+
+        /* 相册网格 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--bg-cream);
+            aspect-ratio: 1;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            z-index: 5;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            color: white;
+            padding: 2rem 1rem 1rem;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .caption {
+            opacity: 1;
+        }
+
+        .gallery-item.featured {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        /* 图片灯箱 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* 统计卡片 */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        footer p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .heart {
+            color: #e17055;
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.2); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .age-marker {
+                left: 30px;
+                width: 50px;
+                height: 50px;
+                font-size: 0.9rem;
+            }
+            
+            .age-content {
+                grid-template-columns: 1fr;
+                margin-left: 80px;
+                gap: 2rem;
+            }
+            
+            .age-section:nth-child(even) .age-content {
+                direction: ltr;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item.featured {
+                grid-column: span 1;
+                aspect-ratio: 1;
+            }
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-warm);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4956a;
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    
+        /* 竖向图片适配 */
+        .gallery-item.portrait img {
+            object-fit: contain;
+            background: var(--bg-cream);
+        }
+
+        /* Featured大图防止裁切头部 */
+        .gallery-item.featured.safe-crop img {
+            object-position: center top;
+        }
+
+        /* 小图竖向适配 */
+        .gallery-item.tall img {
+            object-fit: contain;
+            background: var(--bg-cream);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航与标题 -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>成长时光</h1>
+            <p class="subtitle">记录从蹒跚学步到少年初长成的每一个珍贵瞬间<br>一本跨越十二年的家庭日记</p>
+        </div>
+        <nav class="age-nav">
+            <button class="age-btn active" onclick="scrollToAge('age1')">1岁</button>
+            <button class="age-btn" onclick="scrollToAge('age2')">2岁</button>
+            <button class="age-btn" onclick="scrollToAge('age3')">3岁</button>
+            <button class="age-btn" onclick="scrollToAge('age4')">4岁</button>
+            <button class="age-btn" onclick="scrollToAge('age5')">5岁</button>
+            <button class="age-btn" onclick="scrollToAge('age6')">6岁</button>
+            <button class="age-btn" onclick="scrollToAge('age7')">7岁</button>
+            <button class="age-btn" onclick="scrollToAge('age8')">8岁</button>
+            <button class="age-btn" onclick="scrollToAge('age9')">9岁</button>
+            <button class="age-btn" onclick="scrollToAge('age10')">10岁</button>
+            <button class="age-btn" onclick="scrollToAge('age11')">11岁</button>
+            <button class="age-btn" onclick="scrollToAge('age12')">12岁</button>
+        </nav>
+    </header>
+
+    <!-- 统计栏 -->
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">成长年份</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">156</div>
+                <div class="stat-label">篇成长日记</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2,847</div>
+                <div class="stat-label">张生活照片</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">份父母的爱</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">时光轴</h2>
+        <p class="section-desc">点击上方年龄按钮快速跳转，或向下滚动浏览完整成长记录</p>
+
+        <!-- 时间轴内容 -->
+        <div class="timeline">
+
+            <!-- 1岁 -->
+            <section class="age-section" id="age1">
+                <div class="age-marker">1岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2014年8月17日 · 周岁</div>
+                        <h3 class="diary-title">自己玩游戏呢</h3>
+                        <p class="diary-text">
+                            你从只能听懂一点点的小人长成了基本什么都能听懂的顽皮宝贝，感觉生命真是神奇的东西。
+                            早上起来看见你已经爬到床尾拿了小球自己玩了，看我睡着也不发声音，真是贴心小棉袄。
+                            和爸爸在长廊散步来张合照，小家伙真是上镜，一双大眼睛亮闪闪的。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">仰望</span>
+                            <span class="tag">游戏</span>
+                            <span class="tag">生日</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item featured" onclick="openLightbox(this)">
+                            <img src="images/photo_01.jpeg" alt="好奇心">
+                            <div class="caption">外出游玩 · 满眼好奇</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_02.jpeg" alt="自己玩">
+                            <div class="caption">自己起来玩玩具</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_03.jpeg" alt="蛋糕">
+                            <div class="caption">第一个生日蛋糕</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2岁 -->
+            <section class="age-section" id="age2">
+                <div class="age-marker">2岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2014年10月2日 · 尝试</div>
+                        <h3 class="diary-title">"咿咿呀呀，你说我猜"</h3>
+                        <p class="diary-text">
+                            到影城里让她自己走，没几次靠自己走的步数越来越多，胆子越来越大，渐渐自己走起来了，
+                            宝贝终于真正意义上的自己走路了，爸爸刚好赶上这个重要时刻。
+                            15个月还不会说，伊伊啊啊的和你对话，你不懂她意思她还不开心要火大的。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">语言</span>
+                            <span class="tag">运动</span>
+                            <span class="tag">亲子</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_04.jpeg" alt="活动">
+                            <div class="caption">万圣节游玩</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_05.jpeg" alt="运动">
+                            <div class="caption">第一次篮球</div>
+                        </div>
+                        <div class="gallery-item featured" onclick="openLightbox(this)">
+                            <img src="images/photo_06.jpeg" alt="乐园" style="object-position:center top;">
+                            <div class="caption">坐上喜欢的小火车</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3岁 -->
+            <section class="age-section" id="age3">
+                <div class="age-marker">3岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2015年11月22日 · 家务</div>
+                        <h3 class="diary-title">喜欢一切新鲜的事务</h3>
+                        <p class="diary-text">
+                           宝贝看到漂亮的花主动说拍几张照片，看来也是喜欢摆Pose的。
+                            今天跳舞的人真多呀，有7个小朋友呀大家跑来跑去，老师边维持秩序边教动作。
+                            看到我晾衣服说妈妈洗衣服切力，自己拿起拖把扫地，帮助我分担家务了，还有模有样。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">家务</span>
+                            <span class="tag">郊游</span>
+                            <span class="tag">舞蹈</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_07.jpeg" alt="小车">
+                            <div class="caption">骑上心爱的小车</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_08.png" alt="家务" style="object-fit:contain;background:#fdf6f0;">
+                            <div class="caption">第一次家务</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_09.jpeg" alt="拍照">
+                            <div class="caption">笑得和花儿一样</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_10.jpeg" alt="舞蹈">
+                            <div class="caption">第一次舞蹈体验</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4岁 -->
+            <section class="age-section" id="age4">
+                <div class="age-marker">4岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2016年9月1日 · 幼儿园</div>
+                        <h3 class="diary-title">自己动手丰衣足食</h3>
+                        <p class="diary-text">
+                            看她的样子吃饭有点慢哦，估计要给老师和大妈妈添麻烦罗，但能自己来就是进步。
+                            家乐福楼上的小蜜蜂农场逛逛，还是忘记了采的什么菜，但只要知道菜是怎么长成的就可以了。
+                            在我们的帮助下，开始了她的手工，当一个花篮出现的时候，满满的成就感。
+                           做的小汉堡钥匙扣，等干了之后可以让她挂书包上，丸子老师帮着拍了可爱的照片呢 。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">自己来</span>
+                            <span class="tag">采摘</span>
+                            <span class="tag">手工</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item featured" onclick="openLightbox(this)">
+                            <img src="images/photo_11.jpeg" alt="幼儿园">
+                            <div class="caption">幼儿园自给自足</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_12.jpeg" alt="采摘">
+                            <div class="caption">农场采摘</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_13.jpeg" alt="工艺品">
+                            <div class="caption">手工劳动</div>
+                        </div>
+                    
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_14.jpeg" alt="手工">
+                            <div class="caption">小汉堡钥匙扣</div>
+                        </div></div>
+                </div>
+            </section>
+
+            <!-- 5岁 -->
+            <section class="age-section" id="age5">
+                <div class="age-marker">5岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2017 年8月17日 · 体验</div>
+                        <h3 class="diary-title">大自然的奇妙</h3>
+                        <p class="diary-text">
+                            出了敦煌市就是无边的沙漠，一望无际的感觉和城市完全不同，张开双手感觉可以拥有整个世界。
+                            坐上热气球，从上面看下面的我，是不是也是那么一点点，看来宝贝一点也不恐高，害怕的我负责拍照"。
+                            人民大会堂，北京博物馆，天安门和北京饭店，建筑各个都极具特色，在天安门前来张合影度国庆，
+                            坐着邮轮去日本，和阿爷来张合影，身后是群山和云海，第一次走出国门感觉蛮有纪念意义。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">沙漠</span>
+                            <span class="tag">天安门</span>
+                            <span class="tag">看世界</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_15.jpeg" alt="沙漠">
+                            <div class="caption">沙漠里的舞蹈</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_16.jpeg" alt="勇气">
+                            <div class="caption">热气球看世界</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_17.jpeg" alt="首都">
+                            <div class="caption">天安门我们来了</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_18.jpeg" alt="邮轮">
+                            <div class="caption">走出国门看世界</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6岁 -->
+            <section class="age-section" id="age6">
+                <div class="age-marker">6岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2018年6月1日 · 欢乐时光</div>
+                        <h3 class="diary-title">儿童节属于她的节日</h3>
+                        <p class="diary-text">
+                            飞机可以飞起来了，这个好像要技巧才能飞远，不断尝试后，宝贝可以玩得很溜了。
+                            老师教的芭蕾动作，好看是挺好看的就是要多练习，动作要连续稳定才好，需要多多练习的。
+                            观看打鼓表演，小朋友们打得很棒，宝贝说他们打到真好感动得都要哭了，原来这是音乐的感染力。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">儿童节</span>
+                            <span class="tag">新舞种</span>
+                            <span class="tag">欣赏</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_19.jpeg" alt="活动">
+                            <div class="caption">让小飞机飞起来</div>
+                        </div>
+                        <div class="gallery-item featured" onclick="openLightbox(this)">
+                            <img src="images/photo_20.jpeg" alt="课堂" style="object-position:center top;">
+                            <div class="caption">尝试芭蕾新舞种</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_21.jpeg" alt="书展">
+                            <div class="caption">看小朋友们的表演</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7岁 -->
+            <section class="age-section" id="age7">
+                <div class="age-marker">7岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2019年9月1日 · 上学</div>
+                        <h3 class="diary-title">一波三折的求学</h3>
+                        <p class="diary-text">
+                            今年是你小学生涯的开始，从绘本过渡到文字书，安安静静的教室。
+                            全新的同学同桌，想着你还是想念你的幼儿园伙伴的，出来聚会吧。
+                            一个寒假后，世界天翻地覆，开始了家里的课堂生活，难得的出来透气也不忘戴上口罩。
+                            小半年的时光都见不到同学老师，出来和妹妹来个亲密时光吧，总算可以不要口罩，自由呼吸了。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">上学</span>
+                            <span class="tag">相聚</span>
+                            <span class="tag">透气</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_22.jpeg" alt="上学">
+                            <div class="caption">牵起手上学去</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_23.jpeg" alt="聚会">
+                            <div class="caption">幼儿园伙伴的美好时光</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_24.jpeg" alt="透气">
+                            <div class="caption">还久没出门了出来看看</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_25.jpeg" alt="郊游">
+                            <div class="caption">来一场和春天的约会</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8岁 -->
+            <section class="age-section" id="age8">
+                <div class="age-marker">8岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2020年7月13日 · 离家</div>
+                        <h3 class="diary-title">第一次学着独立</h3>
+                        <p class="diary-text">
+                            有幼儿园伙伴的陪伴，第一次离开我们，开始了独立营，虽然回想家，
+                            但是一起活动时候，还是非常开心的，非常巧合的事，竟然碰到了小学同班同学。
+                            小小的个头，比灶台高不了多少，但学着做菜的样子，还真是有模有样的。
+                            在你的强烈要求下，开始了学习琵琶，乐器可是个需要长期坚持的兴趣。
+                            成长就是这样，一次次跌倒，一次次起飞。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">独立</span>
+                            <span class="tag">学做菜</span>
+                            <span class="tag">坚持</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item featured" onclick="openLightbox(this)">
+                            <img src="images/photo_26.jpeg" alt="离开">
+                            <div class="caption">第一次独立夏令营</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_27.jpeg" alt="炒菜">
+                            <div class="caption">看我们还挺像回事的</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_28.jpeg" alt="爱好">
+                            <div class="caption">我们一定会坚持</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9岁 -->
+            <section class="age-section" id="age9">
+                <div class="age-marker">9岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2021年7月25日 · 艺术</div>
+                        <h3 class="diary-title">第一次登台竞技</h3>
+                        <p class="diary-text">
+                            自从学习了拉丁舞，你就期待着比赛的那天，可以画上漂亮的妆容，
+                            展现体育舞蹈的美，我说"不用这么拼"，你说"我想把最好状态发挥出来"。
+                            我们在家整理了许多穿不下的衣服，洗干净打包好准备捐赠给大山里需要它们的小朋友，
+                            虽然只有一张小小的奖状，但你笑得眼睛弯成月牙。好像在和我说"妈妈，我帮助了需要帮助的人"。
+                            寒假里我们来了海南万宁，第一次在大海里浮潜，在海湾里冲浪，大海时而平静时而澎湃，太让人着迷了。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">舞台</span>
+                            <span class="tag">容易</span>
+                            <span class="tag">勇气</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_29.jpeg" alt="化妆">
+                            <div class="caption">化妆完成</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_30.jpeg" alt="舞台">
+                            <div class="caption">舞台打卡</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_31.jpeg" alt="捐赠">
+                            <div class="caption">我的荣誉</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_32.jpeg" alt="勇气">
+                            <div class="caption">第一次浮潜</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10岁 -->
+            <section class="age-section" id="age10">
+                <div class="age-marker">10岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2022年9月29日 · 纪念</div>
+                        <h3 class="diary-title">为纪念我的十岁</h3>
+                        <p class="diary-text">
+                            十岁为自己留下成长的纪念，来到马场和白马来一次亲密接触。
+                            这一年，第一次和舞蹈老师带的队伍，去南通参加了舞蹈集训。
+                            每天晚上老师发来的照片里，你都是那么努力地练习着，每一个动作、
+                            每一次转身，电话里说甚至练习到了晚上十一点，但看出你眼神更坚定了。
+                            你滔滔不绝地讲路上的故事，说"妈妈，原来世界比我想象的大那么多"。
+                            是啊，世界很大，而你已经准备好去看看了。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">纪念</span>
+                            <span class="tag">舞蹈营</span>
+                            <span class="tag">探索</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_33.jpeg" alt="写真">
+                            <div class="caption">马场的体验</div>
+                        </div>
+                        <div class="gallery-item featured" onclick="openLightbox(this)">
+                            <img src="images/photo_34.jpeg" alt="集训">
+                            <div class="caption">挥洒汗水</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_35.jpeg" alt="出发">
+                            <div class="caption">出发世界</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11岁 -->
+            <section class="age-section" id="age11">
+                <div class="age-marker">11岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2023年12月23日 · 奖金</div>
+                        <h3 class="diary-title">第一次靠自己赚钱</h3>
+                        <p class="diary-text">
+                            拉丁舞比赛第一次拿到了精英组的奖金，靠自己的努力拿到钱太激动了。
+                            我说"下次我们也要拿奖金"。你点点头说"那我要从现在开始努力"。
+                            当你站在世界八大奇迹狮子岩的山顶，兴奋得跳了起来，留下这刻精彩的瞬间。
+                            十一岁，你小学毕业了，五年的时光转瞬而逝，看着你渐渐成长的身影。
+                            我突然意识到：那个咿呀学语的小婴儿，已经长成了一个有梦想的少年。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">努力</span>
+                            <span class="tag">激动</span>
+                            <span class="tag">成长</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_36.jpeg" alt="舞台">
+                            <div class="caption">第一次赚钱</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_37.jpeg" alt="狮子岩">
+                            <div class="caption">激动得跳跃</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_38.jpeg" alt="毕业">
+                            <div class="caption">一天天成长中</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_39.jpeg" alt="飞机">
+                            <div class="caption">第一次自己飞机</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12岁 -->
+            <section class="age-section" id="age12">
+                <div class="age-marker">12岁</div>
+                <div class="age-content">
+                    <div class="diary-card">
+                        <div class="diary-date">2024年9月27日 · 少年初长成</div>
+                        <h3 class="diary-title">十二岁，站在童年的尾巴上</h3>
+                        <p class="diary-text">
+                             今天你十二岁了。身高已超过了我肩膀，你来到新的学校，
+                            开始了住宿生活，新的环境，新的同学和老师，你不再是那个缩在我身后的孩子，
+                            而是会在我累的时候说"妈妈，我来帮你"的少年。
+                            整理这十二年的照片，从襁褓到少年，一万多张，每一张都是时光的切片。
+                            童年即将结束，少年正在开始。无论未来如何，这十二年的每一天，都是我最珍贵的收藏。
+                        </p>
+                        <div class="diary-tags">
+                            <span class="tag">少年</span>
+                            <span class="tag">蜕变</span>
+                            <span class="tag">感恩</span>
+                        </div>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item featured" onclick="openLightbox(this)">
+                            <img src="images/photo_40.jpeg" alt="开始">
+                            <div class="caption">新学校的生活</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_41.jpeg" alt="马术">
+                            <div class="caption">开始了新的运动</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_42.jpeg" alt="汉服全家福" style="object-fit:contain;background:#fdf6f0;">
+                            <div class="caption">汉服全家福</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(this)">
+                            <img src="images/photo_43.jpeg" alt="旅游">
+                            <div class="caption">第一次两个人旅游</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- 灯箱 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-close" onclick="closeLightbox(event)">&times;</div>
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>用 <span class="heart">❤</span> 记录了 4380 个日夜</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">成长时光 · 从一岁到十二岁 · 未完待续</p>
+    </footer>
+
+    <script>
+        // 平滑滚动到指定年龄
+        function scrollToAge(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 100;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // 更新按钮状态
+                document.querySelectorAll('.age-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // 灯箱功能
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const caption = element.querySelector('.caption').textContent;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // ESC键关闭灯箱
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.1s';
+                    entry.target.style.animationFillMode = 'forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.age-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 导航按钮滚动时高亮
+        const sections = document.querySelectorAll('.age-section');
+        const navButtons = document.querySelectorAll('.age-btn');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navButtons.forEach(button => {
+                button.classList.remove('active');
+                if (button.getAttribute('onclick') && button.getAttribute('onclick').includes(current)) {
+                    button.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
